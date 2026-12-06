@@ -62,3 +62,10 @@ docker run --rm --cpus=3 --name osrr_crocoddyl osrr/loco-3d__crocoddyl:demo
 ```
 Do not put `/opt/openrobots/lib` on `LD_LIBRARY_PATH` when running the C++ benchmarks:
 it would load the binary 3.2.1 library instead of the checkout's.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/loco-3d__crocoddyl:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/loco-3d__crocoddyl:demo osrr/loco-3d__crocoddyl:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
