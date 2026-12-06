@@ -155,7 +155,8 @@ Comparison with the paper:
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2020/repos/loco-3d__crocoddyl
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/loco-3d__crocoddyl.git
+cd loco-3d__crocoddyl
 docker build --progress=plain --build-arg JOBS=3 -t osrr/loco-3d__crocoddyl:demo .
 docker run --rm --cpus=3 --name osrr_crocoddyl osrr/loco-3d__crocoddyl:demo
 # env: -e DEMO_TRIALS=1000 -e DEMO_THREADS=3 -e DEMO_BIPED_TRIALS=2000
