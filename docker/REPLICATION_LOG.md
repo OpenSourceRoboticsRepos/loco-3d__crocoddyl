@@ -4,23 +4,23 @@ year: 2020
 repo: loco-3d__crocoddyl
 url: https://github.com/loco-3d/crocoddyl
 commit: a71f97d
-paper: Crocoddyl: An Efficient and Versatile Framework for Multi-Contact Optimal Control
+paper: "Crocoddyl: An Efficient and Versatile Framework for Multi-Contact Optimal Control"
 languages: C++, Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fddp_threads_bench.cpp, docker/bench/CMakeLists.txt, docker/gaits_solve.py
 base_image: ubuntu:24.04 (+ robotpkg pinocchio 4.1.0, example-robot-data 5.0.0, crocoddyl 3.2.1 binary for Python)
-gpu_required: no
+gpu_required: "no"
 data: bundled (robot models from robotpkg example-robot-data)
-demo: checkout's C++ library/benchmarks built with OpenMP: FDDP per-iteration time for 1-3 threads + iterations to convergence (ANYmal/HyQ walk), upstream C++ benchmarks (HyQ, Talos arm, Talos timings); paper motions walk-2d/walk-4f/trot/pace/bound/jump-4f solved with crocoddyl 3.2.1 Python
+demo: "checkout's C++ library/benchmarks built with OpenMP: FDDP per-iteration time for 1-3 threads + iterations to convergence (ANYmal/HyQ walk), upstream C++ benchmarks (HyQ, Talos arm, Talos timings); paper motions walk-2d/walk-4f/trot/pace/bound/jump-4f solved with crocoddyl 3.2.1 Python"
 run_command: docker build --progress=plain --build-arg JOBS=3 -t osrr/loco-3d__crocoddyl:demo . && docker run --rm --cpus=3 --name osrr_crocoddyl osrr/loco-3d__crocoddyl:demo
 result: success
-result_detail: all 7 motions converge in 8-35 FDDP iters (paper 10-36); ANYmal walk-4f (108 nodes) 12.9/10.6/9.8 ms per iter at 1/2/3 threads (about 78-102 Hz; paper PC1 4 threads about 100 Hz); trot/pace/bound/jump-4f 105-133 Hz single-thread (paper about 150-200 Hz at 4 threads); host load 8-12; [demo] RESULT: PASS
+result_detail: "all 7 motions converge in 8-35 FDDP iters (paper 10-36); ANYmal walk-4f (108 nodes) 12.9/10.6/9.8 ms per iter at 1/2/3 threads (about 78-102 Hz; paper PC1 4 threads about 100 Hz); trot/pace/bound/jump-4f 105-133 Hz single-thread (paper about 150-200 Hz at 4 threads); host load 8-12; [demo] RESULT: PASS"
 fixes: cmake/ submodule empty -> robotpkg jrl-cmakemodules; C++ quadruped-gaits only supports walking -> extra gaits via Python utils of binary 3.2.1; bipedal_timings segfaults with trials < 100 nodes (empty stats array) -> run with 2000 trials; HEAD Python examples use post-3.2.1 API (setDynamicsSolver) -> own driver gaits_solve.py
 image_size: 3.2 GB
 build_minutes: 13
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
