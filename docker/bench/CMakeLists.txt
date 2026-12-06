@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(croc_replication_bench CXX)
+find_package(crocoddyl REQUIRED CONFIG)
+find_package(example-robot-data REQUIRED CONFIG)
+add_executable(fddp_threads_bench ../fddp_threads_bench.cpp)
+target_link_libraries(fddp_threads_bench crocoddyl::crocoddyl example-robot-data::example-robot-data)
